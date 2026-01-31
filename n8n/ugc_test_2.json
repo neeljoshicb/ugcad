@@ -3,8 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "inputDataFieldName": "file",
-        "name": "file.png",
+        "inputDataFieldName": "data",
         "driveId": {
           "__rl": true,
           "value": "My Drive",
@@ -36,6 +35,19 @@
           "name": "Google Drive account"
         }
       }
+    },
+    {
+      "parameters": {
+        "jsCode": "const newItems = [];\n\nfor (const item of $input.all()) {\n  // Iterate over all binary keys (files)\n  for (const key of Object.keys(item.binary)) {\n    newItems.push({\n      json: item.json,\n      binary: {\n        data: item.binary[key],\n      }\n    });\n  }\n}\n\nreturn newItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        96
+      ],
+      "id": "split-binary-node-unique-id",
+      "name": "Split Binary"
     },
     {
       "parameters": {
@@ -528,6 +540,17 @@
         ]
       ]
     },
+    "Split Binary": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Describe Img": {
       "main": [
         [
@@ -652,7 +675,7 @@
       "main": [
         [
           {
-            "node": "Upload file",
+            "node": "Split Binary",
             "type": "main",
             "index": 0
           }
